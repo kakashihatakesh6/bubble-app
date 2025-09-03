@@ -1,4 +1,3 @@
-
 // Helper: animate arrow to collision point with its bubble
 function flyToBubble(arrow, bubble) {
   const lane = arrow.closest('.lane');
