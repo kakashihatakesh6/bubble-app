@@ -1,0 +1,130 @@
+:root {
+  --border: #111;
+  --panel-bg: #fff;
+  --gap-y: 22px;
+  --lane-h: 68px;
+  --bubble-size: 56px;
+  --edge-pad: 24px;
+  --arrow-size: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    sans-serif;
+  margin: 0;
+  padding: 28px;
+  background: #fafafa;
+  color: #111;
+}
+
+h1 {
+  text-align: center;
+  margin: 0 0 18px 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.board {
+  background: var(--panel-bg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  min-height: 300px;
+  padding: 10px 0;
+  position: relative;
+}
+
+.lanes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-y);
+  padding: 8px 0;
+}
+
+.lane {
+  position: relative;
+  height: var(--lane-h);
+  /* helpful outline for debugging; keep subtle */
+  /* outline: 1px dashed #e5e7eb; */
+}
+
+/* Bubble (circle on left) */
+.bubble {
+  position: absolute;
+  left: var(--edge-pad);
+  top: 50%;
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  transform: translateY(-50%);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--bubble-color);
+  box-shadow: 0 0 0 0 transparent;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.18s ease;
+}
+.bubble.hit {
+  background: var(--bubble-hit-color);
+  box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.08) inset;
+  transform: translateY(-50%) scale(1.03);
+}
+
+/* Arrow button on right */
+.arrow {
+  position: absolute;
+  right: var(--edge-pad);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.arrow:hover {
+  box-shadow: 0 2px 0 0 #111;
+}
+.arrow:active {
+  transform: translateY(-50%) translateY(1px);
+}
+.arrow svg {
+  width: 70%;
+  height: 70%;
+  display: block;
+}
+.arrow[disabled] {
+  opacity: 0.8;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* Reset row (outside panel) */
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+.btn {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease,
+    background-color 0.15s ease;
+}
+.btn:hover {
+  box-shadow: 0 2px 0 0 #111;
+}
+.btn:active {
+  transform: translateY(1px);
+}
